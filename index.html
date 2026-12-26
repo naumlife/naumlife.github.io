@@ -2510,6 +2510,21 @@
 
 </head>
 <body class="bg-slate-50 text-slate-800 scroll-smooth">
+    <!-- 맨 위 쇼핑몰 소식 띠. 판매를 시작하면 문구만 바꾸면 됩니다. -->
+    <style>
+        :root { --shop-h: 44px; }
+        body { padding-top: var(--shop-h) !important; }
+        #shop-news { position: fixed; top: 0; left: 0; right: 0; height: var(--shop-h); z-index: 51; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 16px; background: #0B4619; color: #fff; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+        #shop-news b { color: #F0D36B; font-weight: 700; }
+        #shop-news:hover b, #shop-news:focus-visible b { text-decoration: underline; }
+        #main-nav { top: var(--shop-h) !important; }
+        #mobile-top-nav { top: calc(var(--nav-h) + var(--shop-h)) !important; }
+        #mobile-menu { top: calc(var(--nav-h) + var(--shop-h) + 42px) !important; }
+        html { scroll-padding-top: calc(var(--nav-h) + var(--shop-h) + 58px) !important; }
+        @media (max-width: 480px) { #shop-news { font-size: 13px; gap: 8px; } #shop-news .wide { display: none; } }
+    </style>
+    <a id="shop-news" href="https://shop.naumlife.com/"><span>나음 쇼핑몰 오픈 준비 중<span class="wide">, 산정 참송이 장아찌를 먼저 만나 보세요</span></span><b>쇼핑몰 가기</b></a>
+
 
     <nav id="main-nav" class="fixed top-0 left-0 w-full backdrop-blur-md z-50" style="background:linear-gradient(135deg,rgba(255,255,255,0.97) 0%,rgba(240,253,244,0.97) 50%,rgba(255,253,235,0.96) 100%);border-bottom:2px solid rgba(11,70,25,0.10);box-shadow:0 2px 24px rgba(11,70,25,0.09)">
         <div class="nav-inner max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
