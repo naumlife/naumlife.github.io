@@ -2531,7 +2531,7 @@
         #mobile-menu { top: calc(var(--nav-h) + var(--shop-h) + 42px) !important; }
         html { scroll-padding-top: calc(var(--nav-h) + var(--row1) + 58px) !important; }
 
-        #launch { margin-top: var(--nav-h); display: grid; grid-template-columns: 1.1fr 1fr; background: #0B4619; color: #fff; word-break: keep-all; }
+        #launch { margin-top: var(--nav-h); display: grid; grid-template-columns: 1fr min(48%, 760px); background: #0B4619; color: #fff; word-break: keep-all; }
         #launch .txt { padding: clamp(28px, 3.4vw, 56px) clamp(20px, 5vw, 72px); align-self: center; justify-self: end; width: 100%; max-width: 680px; }
         #launch h2 { margin: 0; font-size: clamp(30px, 3.5vw, 46px); font-weight: 800; line-height: 1.28; letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
         #launch h2 em { font-style: normal; color: #F0D36B; }
@@ -2541,13 +2541,13 @@
         #launch .act a + a { background: transparent; color: #fff; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); }
         #launch .act a:hover { filter: brightness(1.08); }
         #launch .note { font-size: 14px; margin-top: 16px; }
-        #launch .pic { position: relative; min-height: clamp(380px, 38vw, 520px); }
+        #launch .pic { position: relative; aspect-ratio: 1376 / 1024; align-self: center; }
         #launch .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
         @media (max-width: 1023px) { #launch { margin-top: calc(var(--nav-h) + 40px); } #launch ~ #hero { padding-top: 56px !important; } }
         @media (max-width: 767px) {
             #launch { grid-template-columns: 1fr; }
             #launch .txt { padding-top: 28px; padding-bottom: 32px; }
-            #launch .pic { min-height: 0; aspect-ratio: 8 / 7; }
+            
             #launch .act a { flex: 1 1 100%; text-align: center; }
         }
         @media (max-width: 560px) {
@@ -2829,7 +2829,7 @@
             <div class="act"><a href="https://www.handyfit.kr/p/sanjeong/apply">출시 알림 먼저 받기</a><a href="https://www.handyfit.kr/p/sanjeong">제품 자세히 보기</a></div>
             <p class="note">신청은 1분이면 끝나고, 결제는 받지 않습니다.</p>
         </div>
-        <div class="pic"><img src="sanjeong-launch.jpg" width="1024" height="1024" alt="밥과 함께 차린 산정 참송이 한방특제 간장 장아찌, 연출 이미지"></div>
+        <div class="pic"><img src="sanjeong-table.jpg" width="1376" height="1024" alt="밥과 함께 차린 산정 참송이 한방특제 간장 장아찌"></div>
     </section>
 
     <header id="hero" class="relative text-white overflow-hidden" style="min-height:90vh; display:flex; flex-direction:column; justify-content:center; padding-top:clamp(100px,15vw,130px); padding-bottom:80px;">
