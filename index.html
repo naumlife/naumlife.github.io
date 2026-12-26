@@ -2510,20 +2510,47 @@
 
 </head>
 <body class="bg-slate-50 text-slate-800 scroll-smooth">
-    <!-- 맨 위 쇼핑몰 소식 띠. 판매를 시작하면 문구만 바꾸면 됩니다. -->
+    <!-- 맨 위 띠: 출시 알림 신청 + 쇼핑몰 -->
     <style>
-        :root { --shop-h: 44px; }
+        :root { --shop-h: 48px; }
         body { padding-top: var(--shop-h) !important; }
-        #shop-news { position: fixed; top: 0; left: 0; right: 0; height: var(--shop-h); z-index: 51; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 16px; background: #0B4619; color: #fff; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; }
-        #shop-news b { color: #F0D36B; font-weight: 700; }
-        #shop-news:hover b, #shop-news:focus-visible b { text-decoration: underline; }
+        #top-news { position: fixed; top: 0; left: 0; right: 0; height: var(--shop-h); z-index: 51; display: flex; background: #F0D36B; color: #0B3014; font-size: 16px; white-space: nowrap; }
+        #top-news a { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; color: inherit; text-decoration: none; font-weight: 700; }
+        #top-news .notify { flex: 1; min-width: 0; }
+        #top-news .notify b { background: #0B4619; color: #fff; padding: 5px 14px; border-radius: 6px; font-size: 14px; }
+        #top-news .shop { border-left: 1px solid rgba(11,48,20,.25); font-size: 14px; }
+        #top-news a:hover { background: rgba(255,255,255,.35); }
+        #top-news a:focus-visible, #launch a:focus-visible { outline: 3px solid #0B4619; outline-offset: -3px; }
         #main-nav { top: var(--shop-h) !important; }
         #mobile-top-nav { top: calc(var(--nav-h) + var(--shop-h)) !important; }
         #mobile-menu { top: calc(var(--nav-h) + var(--shop-h) + 42px) !important; }
         html { scroll-padding-top: calc(var(--nav-h) + var(--shop-h) + 58px) !important; }
-        @media (max-width: 480px) { #shop-news { font-size: 13px; gap: 8px; } #shop-news .wide { display: none; } }
+
+        #launch { margin-top: var(--nav-h); display: grid; grid-template-columns: 1.1fr 1fr; background: #0B4619; color: #fff; word-break: keep-all; }
+        #launch .txt { padding: clamp(28px, 3.4vw, 56px) clamp(20px, 5vw, 72px); align-self: center; justify-self: end; width: 100%; max-width: 680px; }
+        #launch h2 { margin: 0; font-size: clamp(30px, 3.5vw, 46px); font-weight: 800; line-height: 1.28; letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
+        #launch h2 em { font-style: normal; color: #F0D36B; }
+        #launch p { margin: 18px 0 0; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.75; color: #E4EFE6; }
+        #launch .act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+        #launch .act a { padding: 16px 28px; border-radius: 8px; font-size: 18px; font-weight: 800; text-decoration: none; background: #F0D36B; color: #0B3014; }
+        #launch .act a + a { background: transparent; color: #fff; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); }
+        #launch .act a:hover { filter: brightness(1.08); }
+        #launch .note { font-size: 14px; margin-top: 16px; }
+        #launch .pic { position: relative; min-height: clamp(380px, 38vw, 520px); }
+        #launch .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+        @media (max-width: 1023px) { #launch { margin-top: calc(var(--nav-h) + 40px); } #launch ~ #hero { padding-top: 56px !important; } }
+        @media (max-width: 767px) {
+            #launch { grid-template-columns: 1fr; }
+            #launch .txt { padding-top: 28px; padding-bottom: 32px; }
+            #launch .pic { min-height: 0; aspect-ratio: 8 / 7; }
+            #launch .act a { flex: 1 1 100%; text-align: center; }
+        }
+        @media (max-width: 560px) { #top-news { font-size: 14px; } #top-news a { padding: 0 12px; gap: 8px; } #top-news .notify b { font-size: 13px; padding: 5px 10px; } #top-news .wide { display: none; } }
     </style>
-    <a id="shop-news" href="https://shop.naumlife.com/"><span>나음 쇼핑몰 오픈 준비 중<span class="wide">, 산정 참송이 장아찌를 먼저 만나 보세요</span></span><b>쇼핑몰 가기</b></a>
+    <div id="top-news">
+        <a class="notify" href="https://www.handyfit.kr/p/sanjeong/apply"><span><span class="wide">산정 </span>참송이 장아찌 출시 알림</span><b>신청하기</b></a>
+        <a class="shop" href="https://shop.naumlife.com/">쇼핑몰</a>
+    </div>
 
 
     <nav id="main-nav" class="fixed top-0 left-0 w-full backdrop-blur-md z-50" style="background:linear-gradient(135deg,rgba(255,255,255,0.97) 0%,rgba(240,253,244,0.97) 50%,rgba(255,253,235,0.96) 100%);border-bottom:2px solid rgba(11,70,25,0.10);box-shadow:0 2px 24px rgba(11,70,25,0.09)">
@@ -2773,6 +2800,17 @@
             }
         }
     </style>
+
+    <!-- 산정 참송이 장아찌 출시 사전 알림 (핸디핏) -->
+    <section id="launch" aria-labelledby="launch-title">
+        <div class="txt">
+            <h2 id="launch-title"><em>산정 참송이 장아찌</em><br>출시 소식을<br>가장 먼저 받아 보세요</h2>
+            <p>국내산 참송이를 한방특제 간장에 순한 맛으로 담갔습니다. 2027년 초 와디즈 펀딩으로 처음 선보일 예정이며, 신청하신 분께 출시 소식과 첫 구매 혜택을 문자로 먼저 알려 드립니다.</p>
+            <div class="act"><a href="https://www.handyfit.kr/p/sanjeong/apply">출시 알림 먼저 받기</a><a href="https://www.handyfit.kr/p/sanjeong">제품 자세히 보기</a></div>
+            <p class="note">신청은 1분이면 끝나고, 결제는 받지 않습니다.</p>
+        </div>
+        <div class="pic"><img src="sanjeong-launch.jpg" width="1024" height="1024" alt="밥과 함께 차린 산정 참송이 한방특제 간장 장아찌, 연출 이미지"></div>
+    </section>
 
     <header id="hero" class="relative text-white overflow-hidden" style="min-height:90vh; display:flex; flex-direction:column; justify-content:center; padding-top:clamp(100px,15vw,130px); padding-bottom:80px;">
 
