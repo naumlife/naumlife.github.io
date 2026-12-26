@@ -2510,21 +2510,26 @@
 
 </head>
 <body class="bg-slate-50 text-slate-800 scroll-smooth">
-    <!-- 맨 위 띠: 출시 알림 신청 + 쇼핑몰 -->
+    <!-- 맨 위 띠 두 줄: 출시 알림 신청 / 쇼핑몰. 화면을 내리면 쇼핑몰 줄은 접히고 알림 줄만 따라옵니다. -->
     <style>
-        :root { --shop-h: 48px; }
-        body { padding-top: var(--shop-h) !important; }
-        #top-news { position: fixed; top: 0; left: 0; right: 0; height: var(--shop-h); z-index: 51; display: flex; background: #F0D36B; color: #0B3014; font-size: 16px; white-space: nowrap; }
-        #top-news a { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; color: inherit; text-decoration: none; font-weight: 700; }
-        #top-news .notify { flex: 1; min-width: 0; }
-        #top-news .notify b { background: #0B4619; color: #fff; padding: 5px 14px; border-radius: 6px; font-size: 14px; }
-        #top-news .shop { border-left: 1px solid rgba(11,48,20,.25); font-size: 14px; }
-        #top-news a:hover { background: rgba(255,255,255,.35); }
-        #top-news a:focus-visible, #launch a:focus-visible { outline: 3px solid #0B4619; outline-offset: -3px; }
+        :root { --row1: 58px; --row2: 48px; --shop-h: calc(var(--row1) + var(--row2)); }
+        html.scrolled { --shop-h: var(--row1); }
+        body { padding-top: calc(var(--row1) + var(--row2)) !important; }
+        #top-news { position: fixed; top: 0; left: 0; right: 0; height: var(--shop-h); z-index: 51; overflow: hidden; white-space: nowrap; transition: height .2s; }
+        #main-nav, #mobile-top-nav { transition: top .2s; }
+        #top-news a { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 16px; text-decoration: none; font-weight: 700; letter-spacing: -0.01em; }
+        #top-news .notify { height: var(--row1); background: #FFD84A; color: #0B3014; font-size: 21px; font-weight: 800; }
+        #top-news .shop { height: var(--row2); background: #17803F; color: #fff; font-size: 17px; }
+        #top-news b { padding: 7px 18px; border-radius: 6px; font-size: 16px; font-weight: 800; background: #0B4619; color: #fff; }
+        #top-news .shop b { padding: 5px 16px; font-size: 15px; background: #fff; color: #0B4619; }
+        #top-news .notify:hover { background: #FFE27A; }
+        #top-news .shop:hover { background: #126B34; }
+        #top-news a:focus-visible, #launch a:focus-visible { outline: 3px solid #0B3014; outline-offset: -3px; }
+        @media (prefers-reduced-motion: reduce) { #top-news, #main-nav, #mobile-top-nav { transition: none; } }
         #main-nav { top: var(--shop-h) !important; }
         #mobile-top-nav { top: calc(var(--nav-h) + var(--shop-h)) !important; }
         #mobile-menu { top: calc(var(--nav-h) + var(--shop-h) + 42px) !important; }
-        html { scroll-padding-top: calc(var(--nav-h) + var(--shop-h) + 58px) !important; }
+        html { scroll-padding-top: calc(var(--nav-h) + var(--row1) + 58px) !important; }
 
         #launch { margin-top: var(--nav-h); display: grid; grid-template-columns: 1.1fr 1fr; background: #0B4619; color: #fff; word-break: keep-all; }
         #launch .txt { padding: clamp(28px, 3.4vw, 56px) clamp(20px, 5vw, 72px); align-self: center; justify-self: end; width: 100%; max-width: 680px; }
@@ -2545,12 +2550,27 @@
             #launch .pic { min-height: 0; aspect-ratio: 8 / 7; }
             #launch .act a { flex: 1 1 100%; text-align: center; }
         }
-        @media (max-width: 560px) { #top-news { font-size: 14px; } #top-news a { padding: 0 12px; gap: 8px; } #top-news .notify b { font-size: 13px; padding: 5px 10px; } #top-news .wide { display: none; } }
+        @media (max-width: 560px) {
+            :root { --row1: 52px; --row2: 44px; }
+            #top-news a { gap: 10px; padding: 0 12px; }
+            #top-news .notify { font-size: 16px; }
+            #top-news .shop { font-size: 15px; }
+            #top-news b { font-size: 14px; padding: 6px 12px; }
+            #top-news .shop b { font-size: 13px; padding: 4px 12px; }
+            #top-news .wide { display: none; }
+        }
     </style>
     <div id="top-news">
-        <a class="notify" href="https://www.handyfit.kr/p/sanjeong/apply"><span><span class="wide">산정 </span>참송이 장아찌 출시 알림</span><b>신청하기</b></a>
-        <a class="shop" href="https://shop.naumlife.com/">쇼핑몰</a>
+        <a class="notify" href="https://www.handyfit.kr/p/sanjeong/apply"><span>산정 참송이 장아찌 출시 알림</span><b>신청하기</b></a>
+        <a class="shop" href="https://shop.naumlife.com/"><span>나음 쇼핑몰 오픈 준비 중<span class="wide">, 상품을 미리 둘러보세요</span></span><b>쇼핑몰 가기</b></a>
     </div>
+    <script>
+        (function () {
+            var on = function () { document.documentElement.classList.toggle('scrolled', window.scrollY > 40); };
+            window.addEventListener('scroll', on, { passive: true });
+            on();
+        })();
+    </script>
 
 
     <nav id="main-nav" class="fixed top-0 left-0 w-full backdrop-blur-md z-50" style="background:linear-gradient(135deg,rgba(255,255,255,0.97) 0%,rgba(240,253,244,0.97) 50%,rgba(255,253,235,0.96) 100%);border-bottom:2px solid rgba(11,70,25,0.10);box-shadow:0 2px 24px rgba(11,70,25,0.09)">
