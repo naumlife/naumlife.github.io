@@ -1194,5 +1194,16 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
 
 </script>
+<!-- 카카오톡 채널 문의 버튼 (나음생활건강 채널) -->
+<style>
+#kakao-ask{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 24px;border-radius:28px;background:#FEE500;color:#191600;font:700 18px/1 "Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.22);transition:background .15s}
+#kakao-ask svg{width:26px;height:26px;flex:none}
+#kakao-ask:hover{background:#F5DC00}
+#kakao-ask:focus-visible{outline:3px solid #191600;outline-offset:2px}
+@media(max-width:760px){#kakao-ask{right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));height:48px;padding:0 18px;font-size:16px}#kakao-ask svg{width:22px;height:22px}body>footer{padding-bottom:84px!important}}
+@media print{#kakao-ask{display:none}}
+</style>
+<a id="kakao-ask" href="https://pf.kakao.com/_UQskX/chat" target="_blank" rel="noopener" aria-label="카카오톡으로 문의하기 (새 창)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-.9 3.4c-.1.4.3.7.6.5l4-2.7c.6.1 1.1.1 1.7.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>문의</a>
+
 </body>
 </html>
