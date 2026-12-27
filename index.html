@@ -2585,7 +2585,7 @@
                 <a href="#about" class="hover:text-primary transition-colors">회사소개</a>
                 <a href="#business" class="hover:text-primary transition-colors">사업분야</a>
                 <a href="#products" class="hover:text-primary transition-colors">제품 및 서비스</a>
-                <a href="#news" class="hover:text-primary transition-colors" id="nav-news-link" style="position:relative;">최신 소식<span id="nav-new-badge" style="display:none;position:absolute;top:-8px;right:-28px;background:#ef4444;color:#fff;font-size:9px;font-weight:800;padding:2px 5px;border-radius:100px;letter-spacing:0.05em;animation:newPulse 1.5s infinite;">NEW</span></a>
+                <a href="#news" class="hover:text-primary transition-colors" id="nav-news-link" style="position:relative;">최신 소식<span id="nav-new-badge" style="display:none;position:absolute;top:-16px;left:0;right:0;margin:0 auto;width:fit-content;background:#ef4444;color:#fff;font-size:9px;font-weight:800;padding:3px 6px;border-radius:100px;letter-spacing:0.05em;line-height:1;animation:newPulse 1.5s infinite;">NEW</span></a>
                 <a href="#ceo" class="hover:text-primary transition-colors">대표소개</a>
                 <a href="#contact" class="bg-primary text-white px-5 py-2.5 rounded-lg hover:bg-emerald-900 transition-all shadow-md hover:shadow-lg text-sm">문의하기</a>
             </div>
@@ -2614,7 +2614,7 @@
         <a href="#about"    onclick="closeMobileMenu()"><i class="fa-solid fa-building"></i> 회사소개</a>
         <a href="#business" onclick="closeMobileMenu()"><i class="fa-solid fa-briefcase"></i> 사업분야</a>
         <a href="#products" onclick="closeMobileMenu()"><i class="fa-solid fa-box-open"></i> 제품·서비스</a>
-        <a href="#news"     onclick="closeMobileMenu()" style="position:relative;"><i class="fa-solid fa-newspaper"></i> 최신소식<span id="mobile-top-nav-new-badge" style="display:none;position:absolute;top:6px;right:2px;background:#ef4444;color:#fff;font-size:8px;font-weight:800;padding:2px 5px;border-radius:100px;letter-spacing:0.04em;line-height:1;animation:newPulse 1.5s infinite;">NEW</span></a>
+        <a href="#news"     onclick="closeMobileMenu()" style="position:relative;"><i class="fa-solid fa-newspaper"></i> 최신소식<span id="mobile-top-nav-new-badge" style="display:none;position:absolute;top:1px;left:0;right:0;margin:0 auto;width:fit-content;background:#ef4444;color:#fff;font-size:8px;font-weight:800;padding:1px 5px;border-radius:100px;letter-spacing:0.04em;line-height:1;animation:newPulse 1.5s infinite;">NEW</span></a>
         <a href="#ceo"      onclick="closeMobileMenu()"><i class="fa-solid fa-user-tie"></i> 대표소개</a>
         <a href="#contact"  onclick="closeMobileMenu()" style="color:#0B4619;border-bottom-color:#0B4619;"><i class="fa-solid fa-paper-plane"></i> 문의하기</a>
     </nav>
@@ -4737,14 +4737,15 @@
 
     function showMoreNews() { shownCount += 6; renderNews(); }
 
-    // ── NEW 뱃지: 7일 이내 소식 있으면 표시 ──
+    // ── NEW 뱃지: 소식 날짜부터 한 달 동안 표시 ──
     function checkNewBadge(newsList) {
         const now = new Date();
-        const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
         const hasNew = newsList.some(item => {
             if (!item.date) return false;
             const d = new Date(item.date);
-            return !isNaN(d) && d >= sevenDaysAgo;
+            if (isNaN(d)) return false;
+            d.setMonth(d.getMonth() + 1);
+            return now <= d;
         });
         ['nav-new-badge','mobile-new-badge','mobile-top-nav-new-badge'].forEach(id => {
             const el = document.getElementById(id);
