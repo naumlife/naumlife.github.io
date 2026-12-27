@@ -4981,29 +4981,65 @@
             font-size: 40px;
             box-shadow: inset 0 1px 0 rgba(255,255,255,.24);
         }
-        #contact .contact-bg020-main {
-            text-align: center;
-        }
-        #contact .contact-bg020-clipboard {
-            margin-bottom: 14px;
-            color: #cf7c38;
-            font-size: 47px;
-        }
-        #contact .contact-bg020-main h3 {
-            margin: 0 0 12px;
+        /* ====== 홈페이지에서 바로 쓰는 문의 양식 ====== */
+        #contact .inq-head { margin-bottom: 22px; text-align: center; }
+        #contact .inq-head h3 { margin: 0 0 8px; color: #111827; font-size: 23px; font-weight: 900; letter-spacing: -.045em; }
+        #contact .inq-head p { margin: 0; color: #4b5563; font-size: 14px; line-height: 1.7; word-break: keep-all; }
+        #contact .inq-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+        #contact .inq-wide { grid-column: 1 / -1; }
+        #contact .inq-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+        #contact .inq-label { display: block; margin: 0 0 7px; padding: 0; color: #24342d; font-size: 13px; font-weight: 700; }
+        #contact .inq-label b { color: #c81e1e; font-weight: 700; }
+        #contact .inq-input {
+            display: block;
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd3da;
+            border-radius: 11px;
             color: #111827;
-            font-size: 23px;
-            font-weight: 900;
-            letter-spacing: -.045em;
+            background: #fff;
+            font: inherit;
+            font-size: 16px;
+            line-height: 1.5;
         }
-        #contact .contact-bg020-main p {
-            margin: 0;
-            color: #555d6a;
+        #contact textarea.inq-input { min-height: 132px; resize: vertical; }
+        #contact .inq-input::placeholder { color: #767f8b; }
+        #contact .inq-input:focus { border-color: #087435; outline: 3px solid rgba(8,116,53,.18); }
+        #contact .inq-kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+        #contact .inq-kind {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 48px;
+            padding: 9px 13px;
+            border: 1px solid #cbd3da;
+            border-radius: 11px;
+            color: #24342d;
+            background: #fff;
             font-size: 14px;
-            font-weight: 400;
-            line-height: 1.9;
+            font-weight: 600;
+            line-height: 1.4;
             word-break: keep-all;
+            cursor: pointer;
         }
+        #contact .inq-kind:has(input:checked) { border-color: #087435; background: #eef8f1; box-shadow: inset 0 0 0 1px #087435; }
+        #contact .inq-kind:focus-within { outline: 3px solid rgba(8,116,53,.25); }
+        #contact .inq-kind input, #contact .inq-agree input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: #087435; }
+        #contact .inq-privacy { padding: 13px 15px; border-radius: 11px; background: #f3f6f4; }
+        #contact .inq-agree { display: flex; align-items: center; gap: 9px; color: #111827; font-size: 14px; font-weight: 700; cursor: pointer; word-break: keep-all; }
+        #contact .inq-privacy ul { margin: 9px 0 0; padding: 0; list-style: none; color: #4b5563; font-size: 12.5px; line-height: 1.7; word-break: keep-all; }
+        #contact .inq-form .contact-bg020-form-button, #contact .inq-result button { border: 0; cursor: pointer; font-family: inherit; }
+        #contact .inq-form .contact-bg020-form-button { width: 100%; margin: 2px 0 0; }
+        #contact .inq-form .contact-bg020-form-button:disabled { opacity: .65; cursor: wait; transform: none; }
+        #contact .inq-alt { margin: 0; color: #5b6470; font-size: 12.5px; text-align: center; }
+        #contact .inq-alt a { color: #075f2b; font-weight: 700; text-decoration: underline; }
+        #contact .inq-result h3 { margin: 0 0 8px; color: #111827; font-size: 21px; font-weight: 900; letter-spacing: -.04em; text-align: center; }
+        #contact .inq-result p { margin: 0 0 14px; color: #374151; font-size: 14px; line-height: 1.75; text-align: center; word-break: keep-all; }
+        #contact .inq-result iframe { display: block; width: 100%; height: 300px; border: 1px solid #d9dee4; border-radius: 12px; background: #fff; }
+        #contact .inq-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+        #contact .inq-actions button { min-height: 46px; padding: 10px 20px; border-radius: 11px; color: #075f2b; background: #e4f2e8; font-size: 14px; font-weight: 700; }
+        #contact .inq-actions button:focus-visible { outline: 3px solid #087435; outline-offset: 2px; }
+        #contact [hidden] { display: none !important; }
         #contact .contact-bg020-form-button {
             display: inline-flex;
             align-items: center;
@@ -5025,11 +5061,6 @@
             transform: translateY(-2px);
             filter: brightness(1.08);
             box-shadow: 0 11px 24px rgba(4,91,39,.34);
-        }
-        #contact .contact-bg020-form-caption {
-            margin-top: 13px !important;
-            color: #7b818d !important;
-            font-size: 12px !important;
         }
         #contact .contact-bg020-divider {
             height: 1px;
@@ -5161,13 +5192,13 @@
             }
             #contact .contact-bg020-handshake-shell { top: -43px; width: 92px; height: 92px; border-width: 6px; }
             #contact .contact-bg020-handshake { width: 70px; height: 70px; font-size: 31px; }
-            #contact .contact-bg020-clipboard { margin-bottom: 9px; font-size: 39px; }
-            #contact .contact-bg020-main h3 { font-size: 20px; }
-            #contact .contact-bg020-main p { font-size: 13px; line-height: 1.8; }
             #contact .contact-bg020-form-button { min-width: 190px; padding: 14px 24px; font-size: 16px; }
             #contact .contact-bg020-divider { margin: 22px 0 17px; }
             #contact .contact-bg020-quick-grid { grid-template-columns: 1fr; gap: 9px; }
             #contact .contact-bg020-response { padding: 12px 13px; }
+        }
+        @media (max-width: 560px) {
+            #contact .inq-form, #contact .inq-kinds { grid-template-columns: 1fr; }
         }
         @media (max-width: 390px) {
             #contact .contact-bg020-info-item { gap: 10px; padding-left: 10px; padding-right: 10px; }
@@ -5226,20 +5257,106 @@
                         <div class="contact-bg020-handshake"><i class="fa-regular fa-handshake"></i></div>
                     </div>
 
-                    <div class="contact-bg020-main">
-                        <div class="contact-bg020-clipboard" aria-hidden="true"><i class="fa-regular fa-clipboard"></i></div>
-                        <h3>구글 폼의 협업 &amp; 문의하기</h3>
-                        <p>
-                            아래 버튼을 클릭하시면 무료 폼으로 이동합니다.<br>
-                            성함, 연락처, 문의 내용을 입력해 주시면<br>
-                            빠른 시일 내에 연락드리겠습니다.
-                        </p>
-                        <a class="contact-bg020-form-button" href="https://forms.gle/QqoHoHpM38WMLCL79" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            문의하기
-                        </a>
-                        <p class="contact-bg020-form-caption">클릭하면 구글 폼으로 이동합니다</p>
+                    <!-- 문의는 기존 구글 폼 "나음생활건강 문의하기"에 그대로 쌓입니다.
+                         구글 폼의 질문이나 문의종류 보기를 바꾸면 아래 entry 번호와 보기도 똑같이 바꿔야 접수됩니다. -->
+                    <div id="inq-write">
+                        <div class="inq-head">
+                            <h3>문의 내용 남기기</h3>
+                            <p>아래에 적어 보내 주시면 확인 후 빠르게 연락드리겠습니다.</p>
+                        </div>
+                        <form id="inq-form" class="inq-form" method="post" target="inq-frame" action="https://docs.google.com/forms/d/e/1FAIpQLSeux17zIPGkMwZxeWbgZbd1V6eWFUf12RudHhfuUgmxOOE0gQ/formResponse?embedded=true&amp;hl=ko">
+                            <div class="inq-wide">
+                                <label class="inq-label" for="inq-name">회사명 또는 성함 <b aria-hidden="true">*</b></label>
+                                <input class="inq-input" id="inq-name" name="entry.1380766075" type="text" maxlength="100" autocomplete="name" placeholder="홍길동" required>
+                            </div>
+                            <div>
+                                <label class="inq-label" for="inq-tel">연락처(전화번호) <b aria-hidden="true">*</b></label>
+                                <input class="inq-input" id="inq-tel" name="entry.103704335" type="tel" maxlength="20" pattern="[0-9+\(\) .\-]{8,20}" title="전화번호를 숫자로 적어 주세요" autocomplete="tel" placeholder="010-0000-0000" required>
+                            </div>
+                            <div>
+                                <label class="inq-label" for="inq-mail">이메일 주소 <b aria-hidden="true">*</b></label>
+                                <input class="inq-input" id="inq-mail" name="entry.2035954770" type="email" maxlength="100" autocomplete="email" placeholder="name@company.com" required>
+                            </div>
+                            <fieldset class="inq-wide">
+                                <legend class="inq-label">문의종류 <b aria-hidden="true">*</b></legend>
+                                <div class="inq-kinds">
+                                    <label class="inq-kind"><input type="radio" name="entry.834409475" value="장아찌 제품 문의" required>장아찌 제품 문의</label>
+                                    <label class="inq-kind"><input type="radio" name="entry.834409475" value="무역컨설팅 또는 수입대행 문의" required>무역컨설팅 또는 수입대행 문의</label>
+                                    <label class="inq-kind"><input type="radio" name="entry.834409475" value="제휴 및 협업 문의" required>제휴 및 협업 문의</label>
+                                    <label class="inq-kind"><input type="radio" name="entry.834409475" value="기타 사항" required>기타 사항</label>
+                                </div>
+                            </fieldset>
+                            <div class="inq-wide">
+                                <label class="inq-label" for="inq-text">문의하실 내용 <b aria-hidden="true">*</b></label>
+                                <textarea class="inq-input" id="inq-text" maxlength="3000" placeholder="궁금한 점이나 제안하실 내용을 적어 주세요" required></textarea>
+                                <input type="hidden" id="inq-body" name="entry.1314188849">
+                            </div>
+                            <div class="inq-wide inq-privacy">
+                                <label class="inq-agree"><input type="checkbox" id="inq-agree" required>개인정보 수집·이용에 동의합니다 (필수)</label>
+                                <ul>
+                                    <li>수집 항목: 회사명 또는 성함, 연락처, 이메일 주소, 문의 내용</li>
+                                    <li>이용 목적: 문의 확인과 답변</li>
+                                    <li>보관 기간: 문의 접수일부터 1년 (구글 설문지에 저장)</li>
+                                    <li>동의하지 않으실 수 있으며, 이 경우 아래 전화나 이메일로 문의해 주세요.</li>
+                                </ul>
+                            </div>
+                            <button class="contact-bg020-form-button inq-wide" type="submit">
+                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                                <span id="inq-send">문의 보내기</span>
+                            </button>
+                            <p class="inq-alt inq-wide">입력이 잘 안 되시면 <a href="https://docs.google.com/forms/d/e/1FAIpQLSeux17zIPGkMwZxeWbgZbd1V6eWFUf12RudHhfuUgmxOOE0gQ/viewform" target="_blank" rel="noopener noreferrer">구글 폼에서 작성하기</a></p>
+                        </form>
                     </div>
+                    <div id="inq-result" class="inq-result" tabindex="-1" hidden>
+                        <h3 id="inq-result-title"></h3>
+                        <p id="inq-result-text"></p>
+                        <iframe id="inq-frame" name="inq-frame" title="문의 접수 결과"></iframe>
+                        <div class="inq-actions">
+                            <button type="button" id="inq-back">적은 내용으로 돌아가기</button>
+                            <button type="button" id="inq-new">새 문의 쓰기</button>
+                        </div>
+                    </div>
+                    <script id="inq-script">
+                    (function () {
+                        // 구글은 접수 성공 여부를 홈페이지에 알려 주지 않습니다. 그래서 성공이라고 짐작해서 쓰지 않고,
+                        // 구글이 보낸 결과 화면을 그대로 보여 줍니다.
+                        var $ = function (id) { return document.getElementById(id); };
+                        var form = $('inq-form'), button = form.querySelector('button'), timer = 0;
+                        function show(answered) {
+                            clearTimeout(timer);
+                            timer = 0;
+                            button.disabled = false;
+                            $('inq-send').textContent = '문의 보내기';
+                            $('inq-result-title').textContent = answered ? '접수 결과를 확인해 주세요' : '접수가 확인되지 않았습니다';
+                            $('inq-result-text').textContent = answered
+                                ? '아래에 "응답이 기록되었습니다"가 보이면 접수된 것입니다. 다른 내용이 보이면 아래 전화나 이메일로 연락해 주세요.'
+                                : '인터넷 연결을 확인하신 뒤 다시 보내 주시거나, 아래 전화나 이메일로 연락해 주세요.';
+                            $('inq-frame').hidden = !answered;
+                            $('inq-write').hidden = true;
+                            $('inq-result').hidden = false;
+                            $('inq-result').focus({ preventScroll: true });
+                            $('inq-result').scrollIntoView({ block: 'center' });
+                        }
+                        function back() {
+                            $('inq-result').hidden = true;
+                            $('inq-write').hidden = false;
+                            $('inq-name').focus();
+                        }
+                        form.addEventListener('submit', function (e) {
+                            if (timer) { e.preventDefault(); return; }
+                            // 빈칸만 적은 경우
+                            var blank = [$('inq-name'), $('inq-text')].filter(function (el) { return !el.value.trim(); })[0];
+                            if (blank) { e.preventDefault(); blank.value = ''; blank.reportValidity(); return; }
+                            $('inq-body').value = $('inq-text').value.trim() + '\n\n[홈페이지에서 작성, 개인정보 수집·이용 동의함]';
+                            button.disabled = true;
+                            $('inq-send').textContent = '보내는 중입니다';
+                            timer = setTimeout(function () { show(false); }, 20000);
+                        });
+                        $('inq-frame').addEventListener('load', function () { if (timer) show(true); });
+                        $('inq-back').addEventListener('click', back);
+                        $('inq-new').addEventListener('click', function () { form.reset(); back(); });
+                    })();
+                    </script>
 
                     <div class="contact-bg020-divider" aria-hidden="true"></div>
 
