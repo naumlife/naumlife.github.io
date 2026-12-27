@@ -2505,6 +2505,7 @@
         }
     </style>
 
+<link rel="stylesheet" href="link-hint.css?v=1">
 </head>
 <body class="bg-slate-50 text-slate-800 scroll-smooth">
     <!-- 맨 위 띠 두 줄: 출시 알림 신청 / 쇼핑몰. 화면을 내리면 쇼핑몰 줄은 접히고 알림 줄만 따라옵니다. -->
@@ -2565,9 +2566,9 @@
             #top-news .wide { display: none; }
         }
     </style>
-    <div id="top-news">
-        <a class="notify" href="https://www.handyfit.kr/p/sanjeong/apply"><span>산정 참송이 장아찌 출시 알림</span><b>신청하기</b></a>
-        <a class="shop" href="https://shop.naumlife.com/"><span>나음 쇼핑몰 오픈 준비 중<span class="wide">, 상품을 미리 둘러보세요</span></span><b>쇼핑몰 가기</b></a>
+    <div data-hint-side="right" id="top-news">
+        <a class="notify" href="https://www.handyfit.kr/p/sanjeong/apply"><span>산정 참송이 장아찌 출시 알림</span><b data-hint-at>신청하기</b></a>
+        <a class="shop" href="https://shop.naumlife.com/"><span>나음 쇼핑몰 오픈 준비 중<span class="wide">, 상품을 미리 둘러보세요</span></span><b data-hint-at>쇼핑몰 가기</b></a>
     </div>
     <script>
         (function () {
@@ -2579,9 +2580,9 @@
 
 
     <nav id="main-nav" class="fixed top-0 left-0 w-full backdrop-blur-md z-50" style="background:linear-gradient(135deg,rgba(255,255,255,0.97) 0%,rgba(240,253,244,0.97) 50%,rgba(255,253,235,0.96) 100%);border-bottom:2px solid rgba(11,70,25,0.10);box-shadow:0 2px 24px rgba(11,70,25,0.09)">
-        <div class="nav-inner max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+        <div data-hint-side="bottom" class="nav-inner max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
             
-            <a href="#" class="flex items-center gap-2.5">
+            <a href="#" class="inv-card flex items-center gap-2.5">
                <img src="logo.png" alt="나음생활건강 로고" class="h-16 w-auto">
                 <div class="flex flex-col">
                     <span class="text-xl font-bold text-primary tracking-tight leading-none nav-logo-text">나음생활건강</span>
@@ -2590,11 +2591,11 @@
             </a>
             
             <div class="nav-desktop-links hidden md:flex items-center gap-8 font-medium text-slate-600">
-                <a href="#about" class="hover:text-primary transition-colors">회사소개</a>
-                <a href="#business" class="hover:text-primary transition-colors">사업분야</a>
-                <a href="#products" class="hover:text-primary transition-colors">제품 및 서비스</a>
-                <a href="#news" class="hover:text-primary transition-colors" id="nav-news-link" style="position:relative;">최신 소식<span id="nav-new-badge" style="display:none;position:absolute;top:-16px;left:0;right:0;margin:0 auto;width:fit-content;background:#ef4444;color:#fff;font-size:9px;font-weight:800;padding:3px 6px;border-radius:100px;letter-spacing:0.05em;line-height:1;animation:newPulse 1.5s infinite;">NEW</span></a>
-                <a href="#ceo" class="hover:text-primary transition-colors">대표소개</a>
+                <a href="#about" class="inv-text hover:text-primary transition-colors">회사소개</a>
+                <a href="#business" class="inv-text hover:text-primary transition-colors">사업분야</a>
+                <a href="#products" class="inv-text hover:text-primary transition-colors">제품 및 서비스</a>
+                <a href="#news" class="inv-text hover:text-primary transition-colors" id="nav-news-link" style="position:relative;">최신 소식<span id="nav-new-badge" style="display:none;position:absolute;top:-16px;left:0;right:0;margin:0 auto;width:fit-content;background:#ef4444;color:#fff;font-size:9px;font-weight:800;padding:3px 6px;border-radius:100px;letter-spacing:0.05em;line-height:1;animation:newPulse 1.5s infinite;">NEW</span></a>
+                <a href="#ceo" class="inv-text hover:text-primary transition-colors">대표소개</a>
                 <a href="#contact" class="nav-cta bg-primary text-white px-5 py-2.5 rounded-lg shadow-md text-sm">문의하기</a>
             </div>
 
@@ -2609,22 +2610,22 @@
 
     <!-- 모바일 풀스크린 메뉴 -->
     <div id="mobile-menu" role="navigation" aria-label="모바일 메뉴">
-        <a href="#about"    class="mobile-menu-link" onclick="closeMobileMenu()"><i class="fa-solid fa-building"></i> 회사소개</a>
-        <a href="#business" class="mobile-menu-link" onclick="closeMobileMenu()"><i class="fa-solid fa-briefcase"></i> 사업분야</a>
-        <a href="#products" class="mobile-menu-link" onclick="closeMobileMenu()"><i class="fa-solid fa-box-open"></i> 제품 및 서비스</a>
-        <a href="#news"     class="mobile-menu-link" onclick="closeMobileMenu()" style="position:relative;"><i class="fa-solid fa-newspaper"></i> 최신 소식<span id="mobile-new-badge" style="display:none;background:#ef4444;color:#fff;font-size:9px;font-weight:800;padding:2px 7px;border-radius:100px;margin-left:10px;animation:newPulse 1.5s infinite;">NEW</span></a>
-        <a href="#ceo"      class="mobile-menu-link" onclick="closeMobileMenu()"><i class="fa-solid fa-user-tie"></i> 대표소개</a>
-        <a href="#contact"  class="mobile-menu-cta"  onclick="closeMobileMenu()"><i class="fa-solid fa-paper-plane"></i> 협업·파트너 문의하기</a>
+        <a href="#about"    class="inv-text mobile-menu-link" onclick="closeMobileMenu()"><i class="fa-solid fa-building"></i> 회사소개</a>
+        <a href="#business" class="inv-text mobile-menu-link" onclick="closeMobileMenu()"><i class="fa-solid fa-briefcase"></i> 사업분야</a>
+        <a href="#products" class="inv-text mobile-menu-link" onclick="closeMobileMenu()"><i class="fa-solid fa-box-open"></i> 제품 및 서비스</a>
+        <a href="#news"     class="inv-text mobile-menu-link" onclick="closeMobileMenu()" style="position:relative;"><i class="fa-solid fa-newspaper"></i> 최신 소식<span id="mobile-new-badge" style="display:none;background:#ef4444;color:#fff;font-size:9px;font-weight:800;padding:2px 7px;border-radius:100px;margin-left:10px;animation:newPulse 1.5s infinite;">NEW</span></a>
+        <a href="#ceo"      class="inv-text mobile-menu-link" onclick="closeMobileMenu()"><i class="fa-solid fa-user-tie"></i> 대표소개</a>
+        <a href="#contact"  class="inv-main mobile-menu-cta"  onclick="closeMobileMenu()"><i class="fa-solid fa-paper-plane"></i> 협업·파트너 문의하기</a>
     </div>
 
     <!-- 모바일/태블릿 상단 카테고리 바 -->
-    <nav id="mobile-top-nav" aria-label="모바일 카테고리 메뉴">
-        <a href="#about"    onclick="closeMobileMenu()"><i class="fa-solid fa-building"></i> 회사소개</a>
-        <a href="#business" onclick="closeMobileMenu()"><i class="fa-solid fa-briefcase"></i> 사업분야</a>
-        <a href="#products" onclick="closeMobileMenu()"><i class="fa-solid fa-box-open"></i> 제품·서비스</a>
-        <a href="#news"     onclick="closeMobileMenu()" style="position:relative;"><i class="fa-solid fa-newspaper"></i> 최신소식<span id="mobile-top-nav-new-badge" style="display:none;position:absolute;top:1px;left:0;right:0;margin:0 auto;width:fit-content;background:#ef4444;color:#fff;font-size:8px;font-weight:800;padding:1px 5px;border-radius:100px;letter-spacing:0.04em;line-height:1;animation:newPulse 1.5s infinite;">NEW</span></a>
-        <a href="#ceo"      onclick="closeMobileMenu()"><i class="fa-solid fa-user-tie"></i> 대표소개</a>
-        <a href="#contact"  onclick="closeMobileMenu()" style="color:#0B4619;border-bottom-color:#0B4619;"><i class="fa-solid fa-paper-plane"></i> 문의하기</a>
+    <nav data-hint-side="bottom" id="mobile-top-nav" aria-label="모바일 카테고리 메뉴">
+        <a class="inv-text" href="#about"    onclick="closeMobileMenu()"><i class="fa-solid fa-building"></i> 회사소개</a>
+        <a class="inv-text" href="#business" onclick="closeMobileMenu()"><i class="fa-solid fa-briefcase"></i> 사업분야</a>
+        <a class="inv-text" href="#products" onclick="closeMobileMenu()"><i class="fa-solid fa-box-open"></i> 제품·서비스</a>
+        <a class="inv-text" href="#news"     onclick="closeMobileMenu()" style="position:relative;"><i class="fa-solid fa-newspaper"></i> 최신소식<span id="mobile-top-nav-new-badge" style="display:none;position:absolute;top:1px;left:0;right:0;margin:0 auto;width:fit-content;background:#ef4444;color:#fff;font-size:8px;font-weight:800;padding:1px 5px;border-radius:100px;letter-spacing:0.04em;line-height:1;animation:newPulse 1.5s infinite;">NEW</span></a>
+        <a class="inv-text" href="#ceo"      onclick="closeMobileMenu()"><i class="fa-solid fa-user-tie"></i> 대표소개</a>
+        <a class="inv-text" href="#contact"  onclick="closeMobileMenu()" style="color:#0B4619;border-bottom-color:#0B4619;"><i class="fa-solid fa-paper-plane"></i> 문의하기</a>
     </nav>
 
     <script>
@@ -3246,7 +3247,7 @@
                 </div>
 
                 <!-- 신규 5번째 — 한방바이오교역 중국 수출 역직구 플랫폼 -->
-                <a href="export.html" class="feature-export-card p-8 rounded-3xl shadow-lg hover:shadow-xl transition-all flex gap-6 md:col-span-2 group" style="text-decoration:none;">
+                <a href="export.html" class="inv-card feature-export-card p-8 rounded-3xl shadow-lg hover:shadow-xl transition-all flex gap-6 md:col-span-2 group" style="text-decoration:none;">
                     <div class="hidden sm:flex w-16 h-16 rounded-2xl bg-white/15 text-white items-center justify-center text-2xl shrink-0 group-hover:bg-white/25 transition-all flex-shrink-0">
                         <i class="fa-solid fa-earth-asia"></i>
                     </div>
@@ -3286,7 +3287,7 @@
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <a href="jangajji.html" class="rounded-2xl border-2 border-emerald-700 bg-slate-50 overflow-hidden flex flex-col h-full hover:scale-[1.02] transition-all shadow-md hover:shadow-xl hover:border-emerald-500 group" style="text-decoration:none;">
+                <a href="jangajji.html" class="inv-card rounded-2xl border-2 border-emerald-700 bg-slate-50 overflow-hidden flex flex-col h-full hover:scale-[1.02] transition-all shadow-md hover:shadow-xl hover:border-emerald-500 group" style="text-decoration:none;">
                     <div class="h-44 product-bg-jangajji text-white flex items-center justify-center p-6 text-center relative overflow-hidden">
                         <div class="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-300" style="background:rgba(255,255,255,0.3);"></div>
                         <div class="flex flex-col items-center gap-3 relative z-10">
@@ -3332,7 +3333,7 @@
                     </div>
                 </div>
 
-                <a href="trade.html" class="rounded-2xl border-2 border-slate-700 bg-slate-50 overflow-hidden flex flex-col h-full hover:scale-[1.02] transition-all shadow-md hover:shadow-xl hover:border-slate-500 group" style="text-decoration:none;">
+                <a href="trade.html" class="inv-card rounded-2xl border-2 border-slate-700 bg-slate-50 overflow-hidden flex flex-col h-full hover:scale-[1.02] transition-all shadow-md hover:shadow-xl hover:border-slate-500 group" style="text-decoration:none;">
                     <div class="h-44 product-bg-trade text-white flex items-center justify-center p-6 text-center relative overflow-hidden">
                         <div class="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-300" style="background:rgba(255,255,255,0.2);"></div>
                         <div class="flex flex-col items-center gap-3 relative z-10">
@@ -4213,7 +4214,7 @@
                 <p id="news-modal-date" class="n-date" style="margin-bottom:20px;"></p>
                 <div id="news-modal-content" style="font-size:15px;color:#374151;line-height:1.9;white-space:pre-wrap;background:#f8fafc;border-left:4px solid #0B4619;border-radius:8px;padding:20px;"></div>
                 <div id="news-modal-link-wrap" style="margin-top:24px;display:none;">
-                    <a id="news-modal-link" href="#" target="_blank"
+                    <a class="inv-main" id="news-modal-link" href="#" target="_blank"
                        style="display:inline-flex;align-items:center;gap:8px;background:#0B4619;color:#fff;font-size:13px;font-weight:700;padding:12px 24px;border-radius:12px;text-decoration:none;">
                         <i class="fa-solid fa-external-link-alt"></i> 외부 링크 보기
                     </a>
@@ -4653,7 +4654,7 @@
             : `<div class="news-image-error-note"><span aria-hidden="true">🖼️</span><small>등록된 이미지가 없습니다</small></div>`;
 
         return `
-        <div class="nf-card" style="cursor:pointer;" onclick="openNewsModal(${idx})">
+        <div class="nf-card inv-card" data-hint="클릭하면 소식 전체 내용이 열립니다" style="cursor:pointer;" onclick="openNewsModal(${idx})">
             <div class="nf-left">
                 <div>
                     <p class="n-num">NO.${String(num).padStart(2,'0')}</p>
@@ -4697,7 +4698,7 @@
                 + '</div>';
         }
 
-        return '<div class="ng-card" style="cursor:pointer;" onclick="openNewsModal(' + idx + ')">'
+        return '<div class="ng-card inv-card" data-hint="클릭하면 소식 전체 내용이 열립니다" style="cursor:pointer;" onclick="openNewsModal(' + idx + ')">'
             + '<div class="ng-top-bar" style="background:' + c.bar + ';"></div>'
             + imgHtml
             + '<div class="ng-body">'
@@ -5249,7 +5250,7 @@
                                 <span class="contact-bg020-info-value">ceo@naumlife.com</span>
                             </span>
                         </div>
-                        <a class="contact-bg020-info-item" href="https://pf.kakao.com/_UQskX/chat" target="_blank" rel="noopener">
+                        <a class="inv-box contact-bg020-info-item" href="https://pf.kakao.com/_UQskX/chat" target="_blank" rel="noopener">
                             <span class="contact-bg020-info-icon"><i class="fa-solid fa-comment"></i></span>
                             <span>
                                 <span class="contact-bg020-info-label">카카오톡 문의</span>
@@ -5311,7 +5312,7 @@
                                 <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
                                 <span id="inq-send">문의 보내기</span>
                             </button>
-                            <p class="inq-alt inq-wide">입력이 잘 안 되시면 <a href="https://docs.google.com/forms/d/e/1FAIpQLSeux17zIPGkMwZxeWbgZbd1V6eWFUf12RudHhfuUgmxOOE0gQ/viewform" target="_blank" rel="noopener noreferrer">구글 폼에서 작성하기</a></p>
+                            <p class="inq-alt inq-wide">입력이 잘 안 되시면 <a class="inv-text" href="https://docs.google.com/forms/d/e/1FAIpQLSeux17zIPGkMwZxeWbgZbd1V6eWFUf12RudHhfuUgmxOOE0gQ/viewform" target="_blank" rel="noopener noreferrer">구글 폼에서 작성하기</a></p>
                         </form>
                     </div>
                     <div id="inq-result" class="inq-result" tabindex="-1" hidden>
@@ -5369,14 +5370,14 @@
 
                     <p class="contact-bg020-direct-title">또는 직접 연락하기</p>
                     <div class="contact-bg020-quick-grid">
-                        <a class="contact-bg020-quick-link" href="https://pf.kakao.com/_UQskX/chat" target="_blank" rel="noopener">
+                        <a class="inv-box contact-bg020-quick-link" href="https://pf.kakao.com/_UQskX/chat" target="_blank" rel="noopener">
                             <span class="contact-bg020-quick-icon"><i class="fa-solid fa-comment"></i></span>
                             <span>
                                 <span class="contact-bg020-quick-label">카카오톡 문의</span>
                                 <span class="contact-bg020-quick-value">카톡으로 바로 문의하기</span>
                             </span>
                         </a>
-                        <a class="contact-bg020-quick-link" href="mailto:ceo@naumlife.com">
+                        <a class="inv-box contact-bg020-quick-link" href="mailto:ceo@naumlife.com">
                             <span class="contact-bg020-quick-icon"><i class="fa-solid fa-envelope"></i></span>
                             <span>
                                 <span class="contact-bg020-quick-label">이메일 문의</span>
@@ -5403,10 +5404,10 @@
                     <p class="text-[10px] text-slate-500 mt-1">Professional Wellness & Sourcing Partner | <span class="text-amber-700 font-medium">www.naumlife.com</span></p>
                 </div>
                 <div class="flex gap-6 text-sm">
-                    <a href="#about" class="hover:text-primary transition-colors">회사소개</a>
-                    <a href="#business" class="hover:text-primary transition-colors">사업분야</a>
-                    <a href="#products" class="hover:text-primary transition-colors">제품소개</a>
-                    <a href="#contact" class="hover:text-primary transition-colors">문의하기</a>
+                    <a href="#about" class="inv-text hover:text-primary transition-colors">회사소개</a>
+                    <a href="#business" class="inv-text hover:text-primary transition-colors">사업분야</a>
+                    <a href="#products" class="inv-text hover:text-primary transition-colors">제품소개</a>
+                    <a href="#contact" class="inv-text hover:text-primary transition-colors">문의하기</a>
                 </div>
             </div>
             
@@ -5461,5 +5462,6 @@
 </style>
 <a id="kakao-ask" href="https://pf.kakao.com/_UQskX/chat" target="_blank" rel="noopener" aria-label="카카오톡으로 문의하기 (새 창)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-.9 3.4c-.1.4.3.7.6.5l4-2.7c.6.1 1.1.1 1.7.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>문의</a>
 
+<script src="link-hint.js?v=1"></script>
 </body>
 </html>
