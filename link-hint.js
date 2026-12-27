@@ -52,13 +52,19 @@
   tip.id = 'link-hint';
   tip.setAttribute('aria-hidden', 'true'); // 화면낭독기는 링크 글자를 그대로 읽습니다.
   document.body.appendChild(tip);
+  const BIG = 130;
   let now = null, timer = 0;
 
   function place(el, x, y) {
-    const box = el.querySelector('[data-hint-at]') || el, gap = 12, pad = 8;
-    let r = box.getBoundingClientRect();
-    // 카드처럼 큰 링크는 마우스 위치에 띄웁니다.
-    if (r.height > 160 && x !== undefined) r = { left: x, right: x, top: y - 4, bottom: y + 18, width: 0, height: 22 };
+    const btn = el.querySelector('[data-hint-at]'), gap = 12, pad = 8;
+    let r = el.getBoundingClientRect();
+    const big = r.height > BIG;
+    if (btn) {
+      const b = btn.getBoundingClientRect();
+      if (!big || x === undefined || (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom)) r = b;
+    }
+    // 카드처럼 큰 링크는 마우스 위치에, 카드 속 버튼 위에서는 버튼에 붙여 띄웁니다.
+    if (r.height > BIG && x !== undefined) r = { left: x, right: x, top: y - 4, bottom: y + 18, width: 0, height: 22 };
     const w = tip.offsetWidth, h = tip.offsetHeight, W = document.documentElement.clientWidth, H = innerHeight;
     const fits = { top: r.top - gap - h >= pad, bottom: r.bottom + gap + h <= H - pad, right: r.right + gap + w <= W - pad, left: r.left - gap - w >= pad };
     const holder = el.closest('[data-hint-side]');
@@ -87,7 +93,10 @@
   const target = e => e.target.closest && e.target.closest('a[href], [data-hint]');
 
   let mx, my;
-  document.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  document.addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (now && e.pointerType === 'mouse' && tip.classList.contains('on') && now.offsetHeight > BIG) place(now, mx, my);
+  }, { passive: true });
   document.addEventListener('pointerover', e => {
     if (e.pointerType !== 'mouse') return;
     const el = target(e);

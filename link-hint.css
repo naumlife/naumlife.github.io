@@ -24,3 +24,23 @@
 #link-hint[data-side=left]::after { right: -4px; top: calc(50% - 5px); }
 @media (prefers-reduced-motion: reduce) { #link-hint { transition: none; } }
 @media print { #link-hint { display: none; } }
+
+/* 카드 안에서 "여기를 누르면 넘어간다"를 알려 주는 큰 버튼.
+   카드 전체가 링크이므로 카드 어디에 마우스를 올려도 버튼이 반전됩니다.
+   --go-bg / --go-fg 로 카드마다 색을 정합니다. */
+.go-btn { --go-bg: var(--lk); --go-fg: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 10px 22px; border-radius: 10px; background: var(--go-bg); color: var(--go-fg); box-shadow: inset 0 0 0 2px var(--go-bg); font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: 0; text-align: center; text-shadow: none; white-space: nowrap; cursor: pointer; transition: background-color .18s, color .18s; }
+.go-btn::after { content: "→"; font-weight: 800; }
+.go-gold { --go-bg: #FFD84A; --go-fg: #1a1a1a; }
+.go-white { --go-bg: #fff; --go-fg: #0B4619; }
+.go-wide { display: flex; width: 100%; }
+.go-big { min-height: 58px; padding: 12px 32px; font-size: 20px; }
+.go-small { min-height: 40px; padding: 7px 16px; border-radius: 20px; font-size: 15px; }
+@media (hover: hover) {
+  .inv-card:hover .go-btn { background: var(--go-fg); color: var(--go-bg); }
+}
+
+/* 링크 글자 크기 */
+.inv-gold, .inv-ghost { font-size: 17px !important; }
+.inv-main { font-size: 16px !important; }
+.trade-nav-links .inv-text, .nav-desktop-links .inv-text, .desktop-nav .inv-text, footer .inv-text, footer .inv-light, .sm .inv-text, .inq-alt .inv-text { font-size: 16px !important; }
+@media (min-width: 861px) and (max-width: 1160px) { .desktop-nav a { font-size: 15px !important; } }

@@ -1052,11 +1052,6 @@
             box-shadow: 0 2px 16px rgba(11,70,25,0.06) !important;
             transition: all 0.3s ease !important;
         }
-        #business .bg-white:hover {
-            background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 100%) !important;
-            box-shadow: 0 8px 40px rgba(11,70,25,0.12) !important;
-            transform: translateY(-3px) !important;
-        }
 
         /* ====== PRODUCTS 섹션 배경 ====== */
         #products {
@@ -1486,8 +1481,7 @@
         .quote-card, .stat-photo {
             transition: transform .3s ease, box-shadow .3s ease, filter .3s ease;
         }
-        #products a:hover, #products .rounded-2xl:hover,
-        #business .business-card-photo:hover,
+        #products a:hover,
         #business .feature-export-card:hover,
         .stat-photo:hover {
             transform: translateY(-5px);
@@ -1990,9 +1984,6 @@
             backdrop-filter: blur(4px);
             -webkit-backdrop-filter: blur(4px);
             white-space: nowrap;
-        }
-        #business .feature-export-link {
-            text-shadow: 0 1px 8px rgba(0,0,0,0.34);
         }
         @media (max-width: 1023px) {
             #business .feature-export-card {
@@ -2505,7 +2496,7 @@
         }
     </style>
 
-<link rel="stylesheet" href="link-hint.css?v=1">
+<link rel="stylesheet" href="link-hint.css?v=2">
 </head>
 <body class="bg-slate-50 text-slate-800 scroll-smooth">
     <!-- 맨 위 띠 두 줄: 출시 알림 신청 / 쇼핑몰. 화면을 내리면 쇼핑몰 줄은 접히고 알림 줄만 따라옵니다. -->
@@ -2538,6 +2529,9 @@
         #launch .act a { padding: 16px 28px; border-radius: 8px; font-size: 18px; font-weight: 800; text-decoration: none; background: #F0D36B; color: #0B3014; }
         #launch .act a + a { background: transparent; color: #fff; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); }
         /* 마우스를 올리면 버튼의 배경색과 글자색이 서로 바뀝니다. 터치 화면에서는 눌린 색이 남지 않도록 제외합니다. */
+        #main-nav a.nav-cta { font-size: 16px; }
+        #products .inv-card .h-44 { height: auto !important; min-height: 11rem !important; padding: 20px 14px !important; }
+        #contact .inv-box .contact-bg020-info-value, #contact .inv-box .contact-bg020-quick-value { font-size: 16px; }
         #top-news b, #launch .act a, #main-nav a.nav-cta { transition: background-color .18s, color .18s, box-shadow .18s; }
         @media (hover: hover) {
             #top-news .notify b:hover { background: #fff; color: #0B4619; box-shadow: inset 0 0 0 2px #0B4619; }
@@ -3271,7 +3265,7 @@
                             <span class="text-xs bg-white/20 text-white px-3 py-1 rounded-full font-medium">🌿 제천 한방특구 브랜드</span>
                             <span class="text-xs bg-white/20 text-white px-3 py-1 rounded-full font-medium">🏪 소상공인 전용</span>
                         </div>
-                        <span class="feature-export-link text-yellow-300 font-bold text-sm group-hover:underline">상세 서비스 보기 →</span>
+                        <span class="go-btn go-gold go-big" data-hint-at>상세 서비스 보기</span>
                     </div>
                 </a>
             </div>
@@ -3293,26 +3287,25 @@
                         <div class="flex flex-col items-center gap-3 relative z-10">
                             <span class="text-2xl">🧄</span>
                             <span class="font-extrabold text-base">프리미엄 한방 특제 저염 장아찌</span>
-                            <span class="text-[10px] bg-yellow-400 text-slate-900 font-bold px-3 py-1 rounded-full tracking-wide">20종 라인업 보기 →</span>
+                            <span class="go-btn go-gold go-small">20종 라인업 보기</span>
                         </div>
                     </div>
                     <div class="p-5 flex flex-col justify-between flex-grow">
                         <div>
                             <div class="flex items-center gap-2 mb-1">
                                 <span class="text-xs font-semibold text-primary">건강식품</span>
-                                <span class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-2 py-0.5 rounded-full">클릭하여 상세보기</span>
                             </div>
                             <h4 class="text-base font-bold text-slate-900 mt-1 mb-2">프리미엄 한방 특제 저염 장아찌</h4>
                             <p class="text-xs text-slate-500 font-light leading-relaxed mb-4">전통적인 짠맛이 아닌, 원재료의 풍미와 한약재의 은은한 향이 어우러진 프리미엄 가공 식품입니다</p>
                         </div>
-                        <div class="border-t border-slate-200 pt-3 flex justify-between items-center text-xs">
-                            <span class="font-bold text-slate-900">10,000원~</span>
-                            <span class="text-emerald-600 font-semibold group-hover:underline">전체 라인업 →</span>
+                        <div class="border-t border-slate-200 pt-3 text-xs">
+                            <span class="block font-bold text-slate-900 text-base mb-3">10,000원~</span>
+                            <span class="go-btn go-wide" data-hint-at>전체 라인업 보기</span>
                         </div>
                     </div>
                 </a>
 
-                <div class="rounded-2xl border border-slate-100 bg-slate-50 overflow-hidden flex flex-col h-full hover:scale-[1.02] transition-transform shadow-sm">
+                <div class="rounded-2xl border border-slate-100 bg-slate-50 overflow-hidden flex flex-col h-full shadow-sm">
                     <div class="h-44 product-bg-herb text-white flex items-center justify-center p-6 text-center relative overflow-hidden">
                         <div class="flex flex-col items-center gap-3 relative z-10">
                             <span class="text-3xl">🌾</span>
@@ -3339,26 +3332,25 @@
                         <div class="flex flex-col items-center gap-3 relative z-10">
                             <span class="text-2xl">🚢</span>
                             <span class="font-extrabold text-base">중국 무역 전문 컨설팅<br>안전하고 신속한 수입대행</span>
-                            <span class="text-[10px] bg-yellow-400 text-slate-900 font-bold px-3 py-1 rounded-full tracking-wide">컨설팅 상세보기 →</span>
+                            <span class="go-btn go-gold go-small">컨설팅 상세보기</span>
                         </div>
                     </div>
                     <div class="p-5 flex flex-col justify-between flex-grow">
                         <div>
                             <div class="flex items-center gap-2 mb-1">
                                 <span class="text-xs font-semibold text-slate-600">핵심 노하우 보유</span>
-                                <span class="text-[10px] bg-slate-100 text-slate-700 font-bold px-2 py-0.5 rounded-full">클릭하여 상세보기</span>
                             </div>
                             <h4 class="text-base font-bold text-slate-900 mt-1 mb-2">무역 현장 실무 가이드</h4>
                             <p class="text-xs text-slate-500 font-light leading-relaxed mb-4">20년 중국 무역 소싱 핵심 프로세스 및 통관 서류 등 꼼꼼하게 진행하여 시행착오를 최소화함</p>
                         </div>
-                        <div class="border-t border-slate-200 pt-3 flex justify-between items-center text-xs">
-                            <span class="font-bold text-slate-900">기본 무료~</span>
-                            <span class="text-slate-600 font-semibold group-hover:underline">서비스 전체보기 →</span>
+                        <div class="border-t border-slate-200 pt-3 text-xs">
+                            <span class="block font-bold text-slate-900 text-base mb-3">기본 무료~</span>
+                            <span class="go-btn go-wide" data-hint-at style="--go-bg:#0D2137">서비스 전체보기</span>
                         </div>
                     </div>
                 </a>
 
-                <div class="rounded-2xl border border-slate-100 bg-slate-50 overflow-hidden flex flex-col h-full hover:scale-[1.02] transition-transform shadow-sm">
+                <div class="rounded-2xl border border-slate-100 bg-slate-50 overflow-hidden flex flex-col h-full shadow-sm">
                     <div class="h-44 product-bg-content text-white flex items-center justify-center p-6 text-center relative overflow-hidden">
                         <div class="flex flex-col items-center gap-3 relative z-10">
                             <span class="text-3xl">🎨</span>
@@ -4666,7 +4658,7 @@
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:18px;border-top:1px solid #f1f5f9;">
                     <span class="n-date"><i class="fa-regular fa-calendar"></i> ${fmtDate(item.date)}</span>
-                    <span class="n-link" style="cursor:pointer;">자세히 보기 <i class="fa-solid fa-arrow-right" style="font-size:10px;"></i>${imgCount > 1 ? ` <span style="background:#0B4619;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:100px;margin-left:4px;">📷 ${imgCount}</span>` : ''}</span>
+                    <span class="go-btn" data-hint-at>자세히 보기${imgCount > 1 ? ` <span style="background:#0B4619;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:100px;margin-left:4px;">📷 ${imgCount}</span>` : ''}</span>
                 </div>
             </div>
             <div class="nf-right">
@@ -4711,7 +4703,7 @@
             + '</div>'
             + '<div class="ng-footer">'
             + '<span class="n-date"><i class="fa-regular fa-calendar"></i> ' + fmtDate(item.date) + '</span>'
-            + '<span class="n-link" style="cursor:pointer;">보기 <i class="fa-solid fa-arrow-right" style="font-size:10px;"></i></span>'
+            + '<span class="go-btn go-small" data-hint-at>자세히 보기</span>'
             + '</div>'
             + '</div>';
     }
@@ -5462,6 +5454,6 @@
 </style>
 <a id="kakao-ask" href="https://pf.kakao.com/_UQskX/chat" target="_blank" rel="noopener" aria-label="카카오톡으로 문의하기 (새 창)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-.9 3.4c-.1.4.3.7.6.5l4-2.7c.6.1 1.1.1 1.7.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>문의</a>
 
-<script src="link-hint.js?v=1"></script>
+<script src="link-hint.js?v=2"></script>
 </body>
 </html>
